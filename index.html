@@ -1533,76 +1533,160 @@
                 insertBotReply("Ketikkan langsung kata kunci nama surah yang Anda tuju pada kolom teks chat ini.");
                 speakBot("Silakan ketik atau sebutkan nama surah yang Anda cari.");
             } else if(type === 'my_aplikasi') {
-                let appsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">';
-                apps.forEach(app => {
-                    appsHtml += `
-                        <a href="${app.u}" target="_blank" class="flex items-center gap-2 p-2 bg-slate-900 hover:bg-slate-800 border border-teal-500/30 hover:border-teal-400 rounded-lg transition-colors text-decoration-none shadow-sm cursor-pointer">
-                            <div class="w-6 h-6 flex items-center justify-center bg-teal-950 rounded-full shrink-0 text-teal-400 text-[10px]">
-                                <i class="fa-solid ${app.i}"></i>
-                            </div>
-                            <span class="text-[9px] sm:text-[10px] font-bold text-slate-200 font-sans truncate">${app.n}</span>
-                        </a>
-                    `;
-                });
-                appsHtml += '</div>';
-                
                 let payload = `
                     <div class="bg-[#0b1224] border border-teal-500/50 rounded-xl p-3 text-slate-200 shadow-xl mt-2">
-                        <div class="flex items-center gap-2 text-teal-400 font-bold font-mono-tech text-[10px] tracking-wider mb-1 uppercase">
-                            <i class="fa-solid fa-layer-group"></i> My Applications Directory
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-2 text-teal-400 font-bold font-mono-tech text-[10px] tracking-wider uppercase">
+                                <i class="fa-solid fa-layer-group"></i> My Applications
+                            </div>
+                            <span class="text-[8px] font-mono-tech px-1.5 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800">${apps.length} APLIKASI</span>
                         </div>
-                        <p class="text-[9px] sm:text-[10px] text-slate-400 font-sans mb-2">Pilih aplikasi untuk membukanya di tab baru:</p>
+                        <p class="text-[9px] sm:text-[10px] text-slate-400 font-sans mb-2">Direktori ekosistem aplikasi Mohamad Hartadi. Pilih kategori atau cari nama aplikasi.</p>
+                        <input id="appsSearchInput" oninput="qmAppsSearch(this.value)" placeholder="Cari aplikasi, mis. dam, kasir, geoteknik..."
+                            class="w-full mb-2 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-teal-400 outline-none text-[10px] text-slate-200 font-sans placeholder:text-slate-600">
+                        <div id="appsCatBar" class="flex gap-1 overflow-x-auto pb-2 mb-1 custom-scroll"></div>
+                        <div id="appsCount" class="text-[8px] font-mono-tech text-slate-500 mb-1"></div>
                         <div class="max-h-56 overflow-y-auto custom-scroll pr-1 pb-1">
-                            ${appsHtml}
+                            <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                         </div>
                     </div>
                 `;
                 insertBotReply(payload);
-                speakBot("Menampilkan direktori aplikasi ekosistem terpadu milik Mohamad Hartadi.");
+                qmAppsRenderBar();
+                qmAppsRender();
+                speakBot("Menampilkan direktori 82 aplikasi ekosistem terpadu milik Mohamad Hartadi.");
             }
         }
 
-        /* 38 MY APLIKASI DIRECTORY */
+        /* 82 MY APLIKASI DIRECTORY — diperbarui 15 Nov 2026 */
         const apps = [
-            {u:"https://adikds.github.io/jarvis-ai/",i:"fa-robot",n:"JARVIS AI"},
-            {u:"https://adikds.github.io/edu-market-pro/",i:"fa-graduation-cap",n:"EduMarket Pro"},
-            {u:"https://adikds.github.io/iptv-terminal/",i:"fa-tv",n:"IPTV Terminal"},
-            {u:"https://adikds.github.io/TV-streaming-live/",i:"fa-signal",n:"TV Streaming Live"},
-            {u:"https://adikds.github.io/Al-Quran-Karim/",i:"fa-book-quran",n:"Al-Quran Karim"},
-            {u:"https://adikds.github.io/-MEGA-ATLAS-FKG/",i:"fa-tooth",n:"Mega Atlas FKG"},
-            {u:"https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/",i:"fa-wave-square",n:"Tsunami Alert"},
-            {u:"https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/",i:"fa-temperature-half",n:"El Nino La Nina"},
-            {u:"https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/",i:"fa-wind",n:"Angin Muson"},
-            {u:"https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/",i:"fa-water",n:"Dam Analytics"},
-            {u:"https://adikds.github.io/WAY-APU-DAM/",i:"fa-building-shield",n:"Way Apu Dam"},
-            {u:"https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/",i:"fa-sitemap",n:"EDA AI Agents"},
-            {u:"https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/",i:"fa-mountain",n:"GeoStructPro 15"},
-            {u:"https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/",i:"fa-layer-group",n:"GeoStruct Pro 20"},
-            {u:"https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/",i:"fa-cubes",n:"USCS Soil"},
-            {u:"https://adikds.github.io/AERORADAR-PRO/",i:"fa-plane",n:"AeroRadar Pro"},
-            {u:"https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/",i:"fa-water-ladder",n:"HydraCanal Pro"},
-            {u:"https://adikds.github.io/financial-planner/",i:"fa-chart-line",n:"Financial Planner"},
-            {u:"https://adikds.github.io/business-suite/",i:"fa-chart-bar",n:"Business Suite"},
-            {u:"https://adikds.github.io/stock-manager/",i:"fa-boxes-stacked",n:"Stock Manager"},
-            {u:"https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/",i:"fa-cash-register",n:"POS Terminal Pro"},
-            {u:"https://adikds.github.io/KEUANGANKU/",i:"fa-cash-register",n:"Keuanganku"},
-            {u:"https://adikds.github.io/DARUSSYIFA-MEDIKA/",i: "fa-hospital",n:"DARUSSYIFA"},
-            {u:"https://adikds.github.io/SKIN_SYIFA_AI/",i: "fa-magnifying-glass-chart",n:"SKIN SYIFA"},
-            {u:"https://adikds.github.io/NEURO-PSYCH_AI/",i: "fa-brain",n:"NEURO-PSYCH"},
-            {u:"https://adikds.github.io/SMILE-SYIFA-AI/",i: "fa-face-smile",n:"SMILE SYIFA"},
-            {u:"https://adikds.github.io/DOKTER-AI/",i: "fa-user-doctor",n:"DOKTER AI"},
-            {u: "https://www.f15library.com/", i: "fa-book-open-reader",n: "F15 Library"},
-            {u: "https://adikds.github.io/ATLAS-GEOTEKNIK/", i: "fa-earth-americas",n: "Geotechnical"},
-            {u: "https://adikds.github.io/STATISTICS_for_ENGINEERS-/", i: "fa-chart-pie",n: "Stats Engineers"},
-            {u: "https://famelack.com/radio/id", i: "fa-radio", n: "Radio Online"},
-            {u: "https://famelack.com/tv/id", i: "fa-tv",n: "TV Famelack"},
-            {u: "https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", i: "fa-brain",n: "Neurology"},
-            {u: "https://adikds.github.io/Adi_Newbie/", i: "fa-user-astronaut",n: "Adi Newbie" },
-            {u: "https://adikds.github.io/-Doa-Digital-Pro/", i: "fa-hands-praying", n: "Kumpulan Doa Digital Pro"},
-            {u: "https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", i: "fa-road", n: "AASHTO Soil"},
-            {u: "https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", i: "fa-foundation", n: " APN FOUNDATIONS "},
-            {u: "https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", i: "fa-foundation", n: " APN FOUNDATIONS "}
+            {u:"https://adikds-byte.github.io/MATRIX-ORBIT-3D/",n:"MATRIX 3D ORBIT WORLD",c:"Animasi & AI",i:"fa-cube"},
+            {u:"https://adikds.github.io/jarvis-ai/",n:"JARVIS AI",c:"AI & Agent",i:"fa-robot"},
+            {u:"https://adikds.github.io/-Doa-Digital-Pro/",n:"Doa Digital Pro",c:"Religi & Islami",i:"fa-hands-praying"},
+            {u:"https://adikds-byte.github.io/-Al-Qur-an-Digital/",n:"Al-Quran Karim",c:"Religi & Islami",i:"fa-book-quran"},
+            {u:"https://adikds-byte.github.io/MASJID-AL-HUDA/",n:"Masjid Al-Huda",c:"Religi & Islami",i:"fa-hands-praying"},
+            {u:"https://adikds.github.io/ai-meeting-assistant/",n:"AI Meeting Pro",c:"AI & Produktivitas",i:"fa-wand-magic-sparkles"},
+            {u:"https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/",n:"Nexus Page Agent",c:"AI & Agent",i:"fa-robot"},
+            {u:"https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/",n:"Mining SafetyToolbox ",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/",n:"Apex Foundations",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/",n:"Analisis Pondasi",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/",n:"AASHTO Soil",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/",n:"Minning Geologist",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/ATLAS-GEOTEKNIK/",n:"Atlas Geoteknik",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/",n:"GeoStructPro 15",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/",n:"GeoStruct Pro 20",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/",n:"USCS Soil",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/WAY-APU-DAM/",n:"Way Apu Dam",c:"Bendungan & Hidrologi",i:"fa-water"},
+            {u:"https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/",n:"Dam Analytics",c:"Bendungan & Hidrologi",i:"fa-water"},
+            {u:"https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/",n:"Monitoring Seismik",c:"Seismik & Mitigasi",i:"fa-wave-square"},
+            {u:"https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/",n:"El Nino La Nina",c:"Klimatologi & Cuaca",i:"fa-cloud-sun"},
+            {u:"https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/",n:"Monitoring Cuaca",c:"Klimatologi & Cuaca",i:"fa-cloud-sun"},
+            {u:"https://adikds.github.io/AERORADAR-PRO/",n:"AeroRadar Pro",c:"Radar & Navigasi",i:"fa-plane"},
+            {u:"https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/",n:"HydraCanal Pro",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/",n:"EDA AI Agents",c:"AI & Agent",i:"fa-robot"},
+            {u:"https://adikds.github.io/edu-market-pro/",n:"EduMarket Pro",c:"Edukasi & Pasar",i:"fa-graduation-cap"},
+            {u:"https://adikds.github.io/iptv-terminal/",n:"IPTV Terminal",c:"Media & Streaming",i:"fa-tv"},
+            {u:"https://adikds.github.io/TV-streaming-live/",n:"TV Streaming Live",c:"Media & Streaming",i:"fa-tv"},
+            {u:"https://adikds-byte.github.io/TB-SINAR-MURIA/",n:"Aplikasi Kasir TB. Sinar Muria",c:"Bisnis & Kasir",i:"fa-cash-register"},
+            {u:"https://adikds-byte.github.io/SEBLAK-ASMARA/",n:"Aplikasi Kasir",c:"Bisnis & Kasir",i:"fa-cash-register"},
+            {u:"https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/",n:"Aplikasi Sistem Kasir",c:"Bisnis & Kasir",i:"fa-cash-register"},
+            {u:"https://adikds.github.io/pos-system/",n:"POS Terminal Pro",c:"Bisnis & Kasir",i:"fa-cash-register"},
+            {u:"https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/",n:"POS Kasir",c:"Bisnis & Kasir",i:"fa-cash-register"},
+            {u:"https://adikds.github.io/business-suite/",n:"Business Suite",c:"Bisnis & Manajemen",i:"fa-chart-bar"},
+            {u:"https://adikds.github.io/stock-manager/",n:"Stock Manager",c:"Bisnis & Manajemen",i:"fa-chart-bar"},
+            {u:"https://adikds.github.io/financial-planner/",n:"Financial Planner",c:"Keuangan & Finansial",i:"fa-chart-line"},
+            {u:"https://adikds.github.io/KEUANGANKU/",n:"Keuanganku",c:"Keuangan & Finansial",i:"fa-chart-line"},
+            {u:"https://adikds.github.io/DOKTER-AI/",n:"DOKTER AI EXPERT",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds-byte.github.io/HabitFlow_Pro/",n:"HabitFlow",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds-byte.github.io/APOTEK-DARUSSYIFA/",n:"APOTIK DARUSSYIFA",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/DARUSSYIFA-MEDIKA/",n:"DARUSSYIFA V.5.0",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/DARUSSYIFA_MEDIKA/",n:"DARUSSYIFA V.2.0",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/SMILE-SYIFA-AI/",n:"SMILE SYIFA AI",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/SKIN_SYIFA_AI/",n:"SKIN SYIFA AI",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/NEURO-PSYCH_AI/",n:"NEURO-PSYCH AI",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/-MEGA-ATLAS-FKG/",n:"Mega Atlas FKG",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/",n:"Neurology Atlas",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/",n:"NutriTrackID Kuliner Makro Kalkulator",c:"Medis & Kesehatan",i:"fa-user-doctor"},
+            {u:"https://adikds.github.io/STATISTICS_for_ENGINEERS-/",n:"Statistics Engineers",c:"Teknik & Sains",i:"fa-chart-pie"},
+            {u:"https://adikds.github.io/AI-VIDEO-EDITOR/",n:"AI Video Editor",c:"Multimedia & AI",i:"fa-film"},
+            {u:"https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/",n:"World Cup 2026",c:"Olahraga & Hiburan",i:"fa-futbol"},
+            {u:"https://adikds.github.io/FREE-CLAUDE-CODE/",n:"Free Claude Code",c:"AI & Developer",i:"fa-code"},
+            {u:"https://adikds.github.io/konstruksi-ai/",n:"KONAI Pro",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/pabrik-ai/",n:"Pabrik AI Pro",c:"AI & Industri",i:"fa-industry"},
+            {u:"https://adikds.github.io/gudang-bulog/",n:"Gudang Bulog FEM",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds.github.io/Adi_Newbie/",n:"ADI NEWBIE",c:"Personal & Portofolio",i:"fa-user-astronaut"},
+            {u:"https://famelack.com/radio/id",n:"Famelack Radio ID",c:"Media & Streaming",i:"fa-tv"},
+            {u:"https://famelack.com/tv/id",n:"Famelack TV ID",c:"Media & Streaming",i:"fa-tv"},
+            {u:"https://www.f15library.com/",n:"F15 Library",c:"Edukasi & Perpustakaan",i:"fa-book-open-reader"},
+            {u:"https://adikds-byte.github.io/InaTEWS-Pro-v45/",n:"InaTEWS Pro Tsunami",c:"Seismik & Mitigasi",i:"fa-wave-square"},
+            {u:"https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/",n:"ABRASI SHIELD",c:"Seismik & Mitigasi",i:"fa-wave-square"},
+            {u:"https://adikds-byte.github.io/Seismic_Site_Report_Pro/",n:"Seismic Site Report Pro",c:"Seismik & Mitigasi",i:"fa-wave-square"},
+            {u:"https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/",n:"DSS Sedimen Pro",c:"Pesisir & Sedimen",i:"fa-layer-group"},
+            {u:"https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/",n:"Coastal SWI Engine",c:"Pesisir & Coastal SWI",i:"fa-water"},
+            {u:"https://adikds-byte.github.io/Indonesia_Dams_DSS/",n:"Indonesia Dams DSS",c:"Bendungan & Energy",i:"fa-water"},
+            {u:"https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/",n:"GeoStruct Pro Master",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/",n:"SoilLabKit Pro",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/",n:"Kalkulator Budget Rumah",c:"Budget & Home",i:"fa-calculator"},
+            {u:"https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/",n:"GeoTestKit-PRO",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/",n:"AL FALAK RAMADAN",c:"Religi & Islami",i:"fa-mosque"},
+            {u:"https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/",n:"Tailing Dam Command Centre",c:"Geoteknik & Sipil",i:"fa-water"},
+            {u:"https://adikds-byte.github.io/DCPKit-Pro/",n:"DCPKit Pro",c:"Geoteknik & Sipil",i:"fa-mountain"},
+            {u:"https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/",n:"SaboDam Analisis",c:"Geoteknik & Sipil",i:"fa-water"},
+            {u:"https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/",n:"Gravity Dam Analisis",c:"Geoteknik & Sipil",i:"fa-water"},
+            {u:"https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/",n:"Analisis Struktur",c:"Geoteknik & Sipil",i:"fa-building"},
+            {u:"https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/",n:"HYDROPOWER DSS DESIGN STUDIO",c:"HydroPower & Sipil",i:"fa-bolt"},
+            {u:"https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/",n:"HYDROPOWER DSS Poso Energy Simulasi",c:"HydroPower & Sipil",i:"fa-cash-register"},
+            {u:"https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/",n:"COASTAL SWI ENGINE-PRO",c:"Treatment Plant & Intake Seawater Intrusion",i:"fa-recycle"},
+            {u:"https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/",n:"USLE SDR SEDIMENT YIELD CONVERTER ",c:"Hidrologi & Sedimentasi",i:"fa-layer-group"},
+            {u:"https://adikds-byte.github.io/MinePond-Studio-PRO/",n:"MinePond Studio PRO",c:"Hidrologi & Sedimentasi",i:"fa-droplet"},
+            {u:"https://adikds-byte.github.io/X-civil-Structure-Pro/",n:"RAB Kontrol",c:"Struktur & Sipil",i:"fa-calculator"},
+            {u:"https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./",n:"RAB Kontrol",c:"Kalkulator & Rumah",i:"fa-calculator"},
+            {u:"https://newbieonline7.blogspot.com/",n:"My Blog Engineering & AI",c:"Blog Artikel & AI",i:"fa-blog"}
         ];
+        const APP_CAT_ICON = {"Animasi & AI": "fa-cube", "AI & Agent": "fa-robot", "AI & Produktivitas": "fa-wand-magic-sparkles", "AI & Developer": "fa-code", "AI & Industri": "fa-industry", "Religi & Islami": "fa-mosque", "Geoteknik & Sipil": "fa-mountain", "Bendungan & Hidrologi": "fa-water", "Bendungan & Energy": "fa-bolt", "Seismik & Mitigasi": "fa-wave-square", "Klimatologi & Cuaca": "fa-cloud-sun", "Radar & Navigasi": "fa-plane", "Edukasi & Pasar": "fa-graduation-cap", "Edukasi & Perpustakaan": "fa-book-open-reader", "Media & Streaming": "fa-tv", "Bisnis & Kasir": "fa-cash-register", "Bisnis & Manajemen": "fa-chart-bar", "Keuangan & Finansial": "fa-chart-line", "Medis & Kesehatan": "fa-user-doctor", "Teknik & Sains": "fa-chart-pie", "Multimedia & AI": "fa-film", "Olahraga & Hiburan": "fa-futbol", "Personal & Portofolio": "fa-user-astronaut", "Pesisir & Sedimen": "fa-water", "Pesisir & Coastal SWI": "fa-water", "HydroPower & Sipil": "fa-bolt", "Treatment Plant & Intake Seawater Intrusion": "fa-recycle", "Hidrologi & Sedimentasi": "fa-droplet", "Kalkulator & Rumah": "fa-calculator", "Budget & Home": "fa-house-chimney", "Struktur & Sipil": "fa-building", "Blog Artikel & AI": "fa-blog"};
+        const APP_CATEGORIES = ["Animasi & AI", "AI & Agent", "Religi & Islami", "AI & Produktivitas", "Geoteknik & Sipil", "Bendungan & Hidrologi", "Seismik & Mitigasi", "Klimatologi & Cuaca", "Radar & Navigasi", "Edukasi & Pasar", "Media & Streaming", "Bisnis & Kasir", "Bisnis & Manajemen", "Keuangan & Finansial", "Medis & Kesehatan", "Teknik & Sains", "Multimedia & AI", "Olahraga & Hiburan", "AI & Developer", "AI & Industri", "Personal & Portofolio", "Edukasi & Perpustakaan", "Pesisir & Sedimen", "Pesisir & Coastal SWI", "Bendungan & Energy", "Budget & Home", "HydroPower & Sipil", "Treatment Plant & Intake Seawater Intrusion", "Hidrologi & Sedimentasi", "Struktur & Sipil", "Kalkulator & Rumah", "Blog Artikel & AI"];
+
+        let activeAppCategory = 'ALL';
+
+        function qmAppsRow(app) {
+            return '<a href="' + app.u + '" target="_blank" rel="noopener" class="flex items-center gap-2 p-2 bg-slate-900 hover:bg-slate-800 border border-teal-500/30 hover:border-teal-400 rounded-lg transition-colors text-decoration-none shadow-sm cursor-pointer">'
+                + '<div class="w-6 h-6 flex items-center justify-center bg-teal-950 rounded-full shrink-0 text-teal-400 text-[10px]"><i class="fa-solid ' + app.i + '"></i></div>'
+                + '<div class="min-w-0"><span class="block text-[9px] sm:text-[10px] font-bold text-slate-200 font-sans truncate">' + app.n + '</span>'
+                + '<span class="block text-[7.5px] sm:text-[8px] text-slate-500 font-mono-tech truncate">' + app.c + '</span></div>'
+                + '</a>';
+        }
+
+        function qmAppsRenderBar() {
+            const bar = document.getElementById('appsCatBar');
+            if (!bar) return;
+            let h = '<button onclick="qmAppsSetCat(\'ALL\')" class="px-2 py-1 rounded-md text-[8.5px] font-bold whitespace-nowrap border ' + (activeAppCategory === 'ALL' ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-900 text-slate-400 border-slate-700') + '">SEMUA (' + apps.length + ')</button>';
+            APP_CATEGORIES.forEach(function (c) {
+                const n = apps.filter(function (a) { return a.c === c; }).length;
+                h += '<button onclick="qmAppsSetCat(' + JSON.stringify(c).replace(/"/g, '&quot;') + ')" class="px-2 py-1 rounded-md text-[8.5px] font-bold whitespace-nowrap border ' + (activeAppCategory === c ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-900 text-slate-400 border-slate-700') + '">' + c + ' (' + n + ')</button>';
+            });
+            bar.innerHTML = h;
+        }
+
+        function qmAppsRender() {
+            const grid = document.getElementById('appsGrid');
+            const info = document.getElementById('appsCount');
+            if (!grid) return;
+            const q = (document.getElementById('appsSearchInput') || {}).value || '';
+            const key = q.trim().toLowerCase();
+            const list = apps.filter(function (a) {
+                const okCat = activeAppCategory === 'ALL' || a.c === activeAppCategory;
+                const okKey = !key || (a.n + ' ' + a.c + ' ' + a.u).toLowerCase().indexOf(key) > -1;
+                return okCat && okKey;
+            });
+            grid.innerHTML = list.length ? list.map(qmAppsRow).join('') : '<div class="text-[9px] text-slate-500 font-sans p-2">Tidak ada aplikasi yang cocok. Coba kata kunci lain.</div>';
+            if (info) info.textContent = 'Menampilkan ' + list.length + ' dari ' + apps.length + ' aplikasi';
+        }
+
+        function qmAppsSetCat(c) { activeAppCategory = c; qmAppsRenderBar(); qmAppsRender(); }
+        function qmAppsSearch(v) { qmAppsRender(); }
+        window.qmAppsSetCat = qmAppsSetCat;
+        window.qmAppsSearch = qmAppsSearch;
+        window.qmAppsRender = qmAppsRender;
 
         function startOrbitingApps() {
             const container = document.getElementById('sc-orbit-apps');
@@ -2249,7 +2333,8 @@
 
         .qm-panel {
             background: var(--qm-panel); border: 1px solid var(--qm-line); border-radius: 16px;
-            backdrop-filter: blur(10px); padding: 14px;
+            backdrop-filter: blur(12px); padding: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
         }
         .qm-label {
             font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; letter-spacing: .18em;
@@ -2317,7 +2402,8 @@
         @media (min-width: 900px) { .qm-cards { grid-template-columns: 1fr 1fr; } }
         .qm-card {
             position: relative; border-radius: 15px; padding: 13px 14px 12px;
-            background: linear-gradient(155deg, rgba(15, 23, 42, .94), rgba(2, 6, 23, .88));
+            background: linear-gradient(155deg, rgba(15, 23, 42, .88), rgba(2, 6, 23, .78));
+            backdrop-filter: blur(9px);
             border: 1px solid rgba(148, 163, 184, .18); border-left: 3px solid var(--ac, #22d3ee);
             overflow: hidden; opacity: 0; animation: qmFadeUp .5s ease forwards;
             transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
@@ -2581,6 +2667,139 @@
             .qm-globe-wrap { min-height: 340px; }
             .qm-brand h2 small { display: none; }
         }
+
+        /* ==========================================================
+           V2.1 — LATAR BUMI 3D REALISTIS + SKALA TEKS + TERJEMAH
+           ========================================================== */
+        #qmBgEarth {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            opacity: 1; transition: opacity .6s ease;
+        }
+        #quranMapModal.qm-geonow #qmBgEarth { opacity: 0; }
+        #qmBgEarth canvas { display: block; width: 100% !important; height: 100% !important; }
+        .qm-veil {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background:
+                radial-gradient(900px 620px at 74% 42%, rgba(3, 7, 18, 0), rgba(3, 7, 18, .55) 74%),
+                linear-gradient(97deg, rgba(3, 7, 18, .95) 0%, rgba(3, 7, 18, .86) 30%, rgba(3, 7, 18, .40) 60%, rgba(3, 7, 18, .14) 100%);
+        }
+        #quranMapModal .qm-label { color: #94a3b8; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+        #quranMapModal .qm-graph-title, #quranMapModal .qm-summary { text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+        #quranMapModal .qm-aurora, #quranMapModal .qm-stars, #quranMapModal .qm-nur { z-index: 1; }
+        #quranMapModal .qm-aurora { opacity: .55; }
+        #quranMapModal .qm-stars { opacity: .38; }
+
+        .qm-zoom { display: flex; align-items: center; gap: 4px; background: rgba(2, 6, 23, .8); border: 1px solid rgba(148, 163, 184, .22); border-radius: 11px; padding: 3px; }
+        .qm-icon-btn {
+            width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+            background: transparent; border: 0; color: #94a3b8; cursor: pointer; font-size: 11px;
+            transition: all .18s ease;
+        }
+        .qm-icon-btn:hover { color: #04121a; background: var(--qm-gold); }
+        .qm-icon-btn.on { color: #04121a; background: var(--qm-cyan); }
+        .qm-zoom-val {
+            font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 800; letter-spacing: .04em;
+            color: #facc15; min-width: 34px; text-align: center; cursor: pointer; background: transparent; border: 0;
+            padding: 0 2px;
+        }
+        .qm-zoom-val:hover { color: #fff; }
+
+        /* panel terjemahan */
+        .qm-trans-panel {
+            position: absolute; top: 78px; right: 14px; width: min(330px, calc(100vw - 24px)); z-index: 30;
+            border-radius: 16px; padding: 13px; display: none;
+            background: linear-gradient(160deg, rgba(15, 23, 42, .98), rgba(2, 6, 23, .99));
+            border: 1px solid rgba(34, 211, 238, .35); box-shadow: 0 26px 70px rgba(0, 0, 0, .7);
+            animation: qmScaleIn .22s ease both;
+        }
+        .qm-trans-panel.open { display: block; }
+        .qm-trans-panel h5 {
+            margin: 0 0 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .16em;
+            color: var(--qm-cyan); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        .qm-trans-panel h5 button { background: none; border: 0; color: #94a3b8; cursor: pointer; font-size: 12px; }
+        .qm-lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; max-height: 260px; overflow-y: auto; scrollbar-width: thin; }
+        .qm-lang {
+            padding: 7px 9px; border-radius: 9px; cursor: pointer; text-align: left; font-size: 11.5px;
+            background: rgba(30, 41, 59, .75); border: 1px solid rgba(148, 163, 184, .16); color: #cbd5e1;
+            transition: all .16s ease; display: flex; align-items: center; gap: 6px;
+        }
+        .qm-lang:hover { border-color: var(--qm-cyan); background: rgba(30, 41, 59, 1); transform: translateY(-1px); }
+        .qm-lang.active { color: #04121a; background: var(--qm-cyan); border-color: var(--qm-cyan); font-weight: 800; }
+        .qm-trans-note { margin-top: 9px; font-size: 10px; line-height: 1.6; color: #64748b; }
+        .qm-trans-note b { color: #94a3b8; }
+
+        /* ==========================================================
+           SKALA TEKS (tombol A- / A+) — diletakkan paling akhir
+           ========================================================== */
+        .qm-brand h2 { font-size: calc(15px * var(--qms, 1.12)); }
+        .qm-brand p { font-size: calc(10px * var(--qms, 1.12)) !important; }
+        .qm-btn { font-size: calc(10px * var(--qms, 1.12)); }
+        .qm-tab { font-size: calc(10.5px * var(--qms, 1.12)); }
+        .qm-label { font-size: calc(9.5px * var(--qms, 1.12)); }
+        .qm-chip { font-size: calc(11px * var(--qms, 1.12)); padding: calc(7px * var(--qms, 1.12)) calc(11px * var(--qms, 1.12)); }
+        .qm-summary { font-size: calc(11.8px * var(--qms, 1.12)); }
+        .qm-graph-title, .qm-graph-legend { font-size: calc(9px * var(--qms, 1.12)); }
+        .qm-graph-legend span { font-size: calc(8.5px * var(--qms, 1.12)); }
+        .qm-ref { font-size: calc(9.8px * var(--qms, 1.12)); }
+        .qm-card-ar { font-size: calc(clamp(20px, 1.5vw + 13px, 23px) * var(--qms, 1.12)) !important; }
+        .qm-card-tr { font-size: calc(12px * var(--qms, 1.12)); }
+        .qm-card-id { font-size: calc(12.2px * var(--qms, 1.12)); }
+        .qm-hikmah { font-size: calc(11.6px * var(--qms, 1.12)); }
+        .qm-hikmah b { font-size: calc(8.6px * var(--qms, 1.12)); }
+        .qm-mini { font-size: calc(9.6px * var(--qms, 1.12)); }
+        .qm-site-item strong { font-size: calc(12px * var(--qms, 1.12)); }
+        .qm-site-item em { font-size: calc(9.2px * var(--qms, 1.12)); }
+        .qm-site-info h4 { font-size: calc(14px * var(--qms, 1.12)); }
+        .qm-site-info p { font-size: calc(11.4px * var(--qms, 1.12)); }
+        .qm-ibrah { font-size: calc(11px * var(--qms, 1.12)); }
+        .qm-globe-cap span { font-size: calc(8.8px * var(--qms, 1.12)); }
+        .qm-seg button { font-size: calc(9.6px * var(--qms, 1.12)); }
+        .qm-tile b { font-size: calc(11px * var(--qms, 1.12)); }
+        .qm-tile em { font-size: calc(6.6px * var(--qms, 1.12)); }
+        .qm-nuzul-asma { font-size: calc(30px * var(--qms, 1.12)); }
+        .qm-kv span { font-size: calc(9px * var(--qms, 1.12)); }
+        .qm-keterangan { font-size: calc(11.8px * var(--qms, 1.12)); }
+        .qm-tl-item b { font-size: calc(8.6px * var(--qms, 1.12)); }
+        .qm-tl-item strong { font-size: calc(12px * var(--qms, 1.12)); }
+        .qm-tl-item em { font-size: calc(9.2px * var(--qms, 1.12)); }
+        .qm-kpi b { font-size: calc(22px * var(--qms, 1.12)); }
+        .qm-kpi span { font-size: calc(9px * var(--qms, 1.12)); }
+        .qm-juz-center span { font-size: calc(8.6px * var(--qms, 1.12)); }
+        .qm-reflect header span { font-size: calc(9.2px * var(--qms, 1.12)); }
+        .qm-reflect p { font-size: calc(11.6px * var(--qms, 1.12)); }
+        .qm-empty { font-size: calc(11.2px * var(--qms, 1.12)); }
+        .qm-today h3 { font-size: calc(9.8px * var(--qms, 1.12)); }
+        .qm-today .qm-today-date, #qmTodayDate { font-size: calc(10.4px * var(--qms, 1.12)); }
+        .qm-search-bar input { font-size: calc(12.4px * var(--qms, 1.12)); }
+        .qm-result b { font-size: calc(9.4px * var(--qms, 1.12)); }
+        .qm-result p { font-size: calc(11.6px * var(--qms, 1.12)); }
+        .qm-domain strong { font-size: calc(12px * var(--qms, 1.12)); }
+        .qm-domain span { font-size: calc(9.8px * var(--qms, 1.12)); }
+        .qm-reflect-card h4 { font-size: calc(13px * var(--qms, 1.12)); }
+        .qm-reflect-card textarea { font-size: calc(12.4px * var(--qms, 1.12)); }
+        .qm-icon-btn { font-size: calc(11px * var(--qms, 1.12)); }
+        .qm-trans-panel h5 { font-size: calc(9.8px * var(--qms, 1.12)); }
+        .qm-lang { font-size: calc(11.6px * var(--qms, 1.12)); }
+        .qm-trans-note { font-size: calc(10.2px * var(--qms, 1.12)); }
+
+        @media (max-width: 520px) {
+            .qm-head { padding: 8px 10px; gap: 6px; }
+            .qm-head-tools { gap: 5px; }
+            .qm-head-tools .qm-btn.gold { display: none; }
+            .qm-brand { gap: 8px; }
+            .qm-brand p { display: none; }
+            .qm-trans-panel { top: auto; bottom: 12px; left: 10px; right: 10px; width: auto; }
+        }
+
+        @media (max-width: 640px) {
+            .qm-brand h2 { font-size: calc(12.5px * var(--qms, 1.12)); }
+            .qm-tab { font-size: calc(10px * var(--qms, 1.12)); }
+            .qm-head .qm-zoom { gap: 2px; padding: 2px; }
+            .qm-icon-btn { width: 27px; height: 27px; }
+            .qm-brand h2 small { display: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .qm-flow, .qm-orb::after, .qm-nur i, .qm-stars, .qm-today { animation: none !important; }
         }
@@ -2588,20 +2807,28 @@
 
     <!-- ============================ QUR'AN MAP MODAL ============================ -->
     <div id="quranMapModal" aria-hidden="true" role="dialog" aria-label="Qur'an Map - Atlas Petunjuk">
+        <div id="qmBgEarth"></div>
         <div class="qm-aurora"></div>
         <div class="qm-stars"></div>
         <div class="qm-nur" id="qmNur"></div>
+        <div class="qm-veil"></div>
 
         <div class="qm-shell">
             <header class="qm-head">
                 <div class="qm-brand">
                     <div class="qm-orb"><i class="fa-solid fa-star-and-crescent"></i></div>
                     <div>
-                        <h2>QUR'AN MAP <small>V2.0</small></h2>
+                        <h2>QUR'AN MAP <small>V2.2</small></h2>
                         <p>Atlas Petunjuk · Konstelasi Tadabbur · Geo-Historis</p>
                     </div>
                 </div>
                 <div class="qm-head-tools">
+                    <div class="qm-zoom" role="group" aria-label="Ukuran teks">
+                        <button class="qm-icon-btn" onclick="qmZoom(-1)" title="Perkecil teks"><i class="fa-solid fa-a-minus"></i></button>
+                        <button class="qm-zoom-val" id="qmZoomVal" onclick="qmZoomReset()" title="Klik untuk ukuran normal">116%</button>
+                        <button class="qm-icon-btn" onclick="qmZoom(1)" title="Perbesar teks"><i class="fa-solid fa-a-plus"></i></button>
+                    </div>
+                    <button class="qm-icon-btn" id="qmTransBtn" style="background:rgba(2,6,23,.8);border:1px solid rgba(148,163,184,.22);border-radius:10px;width:36px;height:36px" onclick="qmToggleTrans()" title="Terjemahkan halaman (16 bahasa)"><i class="fa-solid fa-language"></i></button>
                     <button class="qm-btn gold" onclick="qmOpenToday()" title="Ayat & petunjuk hari ini">
                         <i class="fa-solid fa-sun"></i> <span>AYAT HARI INI</span>
                     </button>
@@ -2795,6 +3022,19 @@
             </div>
         </div>
 
+        <!-- PANEL TERJEMAHAN -->
+        <div class="qm-trans-panel" id="qmTransPanel">
+            <h5><span><i class="fa-solid fa-language"></i> TERJEMAHKAN HALAMAN</span>
+                <button onclick="qmToggleTrans(false)" title="Tutup"><i class="fa-solid fa-xmark"></i></button></h5>
+            <div class="qm-lang-grid" id="qmTransLangs"></div>
+            <div class="qm-trans-note" id="qmTransNote">
+                <b>Catatan:</b> terjemahan memakai Google Translate dan paling andal saat file dibuka dari web (GitHub Pages).
+            </div>
+            <div class="qm-card-actions" style="margin-top:8px">
+                <button class="qm-mini" onclick="qmResetTrans()"><i class="fa-solid fa-rotate-left"></i> Tampilkan Teks Asli</button>
+            </div>
+        </div>
+
         <!-- EDITOR REFLEKSI -->
         <div id="qmReflectBox">
             <div class="qm-reflect-card">
@@ -2848,6 +3088,9 @@
             geoRoutes: true,
             selectedSite: null,
             todayRef: DB.daily[0],
+            zoom: 1.16,
+            bgInited: false,
+            transLang: 'id',
             read: {},
             opened: {},
             reflections: {}
@@ -2961,6 +3204,8 @@
             m.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
             qmEnsureNur();
+            qmInitBgEarth();
+            qmStartBg();
             if (tab) qmSwitchTab(tab, true);
             else qmSwitchTab(state.tab, true);
         }
@@ -2971,6 +3216,7 @@
             m.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
             qmStopGlobeLoop();
+            qmStopBg();
         }
         window.qmOpen = qmOpen;
         window.openQuranMap = qmOpen;
@@ -3003,8 +3249,10 @@
                 if (p) p.hidden = (panes[j] !== name);
             }
             if (name === 'theme') qmRenderCluster();
-            if (name === 'geo') { qmRenderSites(); setTimeout(qmInitGlobe, 60); qmStartGlobeLoop(); }
-            else qmStopGlobeLoop();
+            var modalEl = el('quranMapModal');
+            if (modalEl) modalEl.classList.toggle('qm-geonow', name === 'geo');
+            if (name === 'geo') { qmRenderSites(); setTimeout(qmInitGlobe, 60); qmStartGlobeLoop(); qmStopBg(); }
+            else { qmStopGlobeLoop(); qmStartBg(); }
             if (name === 'nuzul') qmRenderNuzul();
             if (name === 'khatam') qmRenderKhatam();
             if (name === 'guide') qmRenderGuide();
@@ -3106,10 +3354,16 @@
         function qmRenderGraph(item) {
             var svg = el('qmGraph');
             if (!svg) return;
+            state.zoom = state.zoom || 1.16;
             var compact = (window.innerWidth || 1024) < 720;
             var G = compact
                 ? { W: 420, H: 420, rP: 104, rR: 158, rf: 29, rr: 21, fLbl: 13, fSub: 0, fRel: 11, fCen: 17, nRel: 7 }
                 : { W: 820, H: 440, rP: 132, rR: 196, rf: 25, rr: 18, fLbl: 10, fSub: 7.6, fRel: 8, fCen: 16, nRel: 8 };
+            G.fLbl = Math.round(G.fLbl * state.zoom * 10) / 10;
+            G.fRel = Math.round(G.fRel * state.zoom * 10) / 10;
+            G.fCen = Math.round(G.fCen * state.zoom * 10) / 10;
+            G.rf = Math.round(G.rf * Math.min(state.zoom, 1.25));
+            G.rr = Math.round(G.rr * Math.min(state.zoom, 1.25));
             svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H);
             var W = G.W, H = G.H, cx = W / 2, cy = H / 2 + (compact ? 0 : 6);
             var primary = item.refs.slice(0, compact ? 5 : 6);
@@ -4298,6 +4552,24 @@
                 qmOpen('khatam');
                 return true;
             }
+            /* direktori my aplikasi */
+            if (/aplikasi|my\s*app|direktori|portofolio|portfolio/.test(t)) {
+                var qApp = t
+                    .replace(/\b(my\s*aplikasi|daftar aplikasi|direktori aplikasi|list aplikasi|aplikasi|my\s*app|direktori|portofolio|portfolio)\b/g, ' ')
+                    .replace(/\b(buka|tampilkan|lihat|carikan|cari|daftar|list|mau|dong|ya|semua|punya|bapak|pak)\b/g, ' ')
+                    .replace(/\s+/g, ' ').trim();
+                var totalApp = (typeof apps !== 'undefined') ? apps.length : 82;
+                qmChatReply('Membuka <b>Direktori ' + totalApp + ' My Aplikasi</b>' + (qApp.length >= 3 ? ' dengan pencarian &ldquo;' + esc(qApp) + '&rdquo;' : '') + '. Gunakan chip kategori atau kolom pencarian untuk menemukan aplikasi.',
+                    'Membuka direktori aplikasi');
+                triggerChatShortcut('my_aplikasi');
+                if (qApp.length >= 3) {
+                    setTimeout(function () {
+                        var ai = document.getElementById('appsSearchInput');
+                        if (ai) { ai.value = qApp; qmAppsSearch(qApp); }
+                    }, 400);
+                }
+                return true;
+            }
             /* ayat hari ini */
             if (/ayat hari ini|petunjuk hari ini|hari ini/.test(t) && /ayat|petunjuk/.test(t)) {
                 qmChatReply('Membuka <b>Petunjuk Harian</b> dengan ayat pilihan hari ini.', 'Membuka petunjuk harian');
@@ -4374,12 +4646,279 @@
             bar.insertBefore(b, bar.firstChild);
         }
 
+        /* =====================================================================
+           V2.1 · LATAR BUMI 3D REALISTIS
+           ===================================================================== */
+        var BG = { scene: null, cam: null, renderer: null, world: null, clouds: null, raf: null, running: false, clock: null };
+
+        function qmInitBgEarth() {
+            if (state.bgInited || typeof THREE === 'undefined') return;
+            var host = el('qmBgEarth');
+            if (!host) return;
+            state.bgInited = true;
+
+            var W = host.clientWidth || window.innerWidth || 1200;
+            var H = host.clientHeight || window.innerHeight || 800;
+            BG.scene = new THREE.Scene();
+            BG.clock = new THREE.Clock();
+            BG.cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 3000);
+            BG.cam.position.set(0, 0, 9.4);
+
+            BG.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+            BG.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+            BG.renderer.setSize(W, H);
+            host.appendChild(BG.renderer.domElement);
+
+            BG.scene.add(new THREE.AmbientLight(0xdff0ff, 0.95));
+            var sun = new THREE.DirectionalLight(0xffffff, 2.1);
+            sun.position.set(5, 2.5, 8);
+            BG.scene.add(sun);
+            var rim = new THREE.DirectionalLight(0x38bdf8, 0.9);
+            rim.position.set(-8, -3, -5);
+            BG.scene.add(rim);
+            var fill = new THREE.DirectionalLight(0xfacc15, 0.35);
+            fill.position.set(2, 6, 3);
+            BG.scene.add(fill);
+
+            BG.world = new THREE.Group();
+            BG.world.position.set(2.45, 0.05, 0);
+            BG.scene.add(BG.world);
+
+            var loader = new THREE.TextureLoader();
+            var base = 'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/';
+            var earth = new THREE.Mesh(
+                new THREE.SphereGeometry(3.55, 64, 64),
+                new THREE.MeshStandardMaterial({
+                    map: loader.load(base + 'earth_atmos_2048.jpg'),
+                    roughnessMap: loader.load(base + 'earth_specular_2048.jpg'),
+                    roughness: 0.72, metalness: 0.05, color: 0xffffff
+                })
+            );
+            BG.world.add(earth);
+            BG.earth = earth;
+
+            var clouds = new THREE.Mesh(
+                new THREE.SphereGeometry(3.59, 64, 64),
+                new THREE.MeshStandardMaterial({
+                    map: loader.load(base + 'earth_clouds_1024.png'),
+                    transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false
+                })
+            );
+            BG.world.add(clouds);
+            BG.clouds = clouds;
+
+            var atmo = new THREE.ShaderMaterial({
+                vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+                fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.74 - dot(vN, vec3(0,0,1.0)), 3.2); gl_FragColor = vec4(0.26,0.66,1.0,1.0) * i; }',
+                blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true
+            });
+            BG.world.add(new THREE.Mesh(new THREE.SphereGeometry(3.62, 64, 64), atmo));
+
+            var sg = new THREE.BufferGeometry();
+            var sc = 700, pos = new Float32Array(sc * 3);
+            for (var i = 0; i < sc * 3; i++) pos[i] = (Math.random() - 0.5) * 110;
+            sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            BG.scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.6 })));
+
+            window.addEventListener('resize', function () {
+                if (!BG.renderer) return;
+                var h2 = el('qmBgEarth');
+                if (!h2) return;
+                var w2 = h2.clientWidth || window.innerWidth, ht2 = h2.clientHeight || window.innerHeight;
+                BG.cam.aspect = w2 / ht2;
+                BG.cam.updateProjectionMatrix();
+                BG.renderer.setSize(w2, ht2);
+            });
+        }
+
+        function qmStartBg() {
+            if (!state.bgInited || BG.running) return;
+            var host = el('qmBgEarth');
+            if (host && BG.renderer) {
+                var w = host.clientWidth || window.innerWidth, h = host.clientHeight || window.innerHeight;
+                BG.cam.aspect = w / h; BG.cam.updateProjectionMatrix(); BG.renderer.setSize(w, h);
+            }
+            BG.running = true;
+            BG.clock.getDelta();
+            BG.loop = function () {
+                if (!BG.running) return;
+                BG.raf = requestAnimationFrame(BG.loop);
+                var dt = Math.min(BG.clock.getDelta(), 0.06);
+                if (BG.earth) BG.earth.rotation.y += dt * 0.035;
+                if (BG.clouds) BG.clouds.rotation.y += dt * 0.048;
+                BG.renderer.render(BG.scene, BG.cam);
+            };
+            BG.raf = requestAnimationFrame(BG.loop);
+        }
+        function qmStopBg() {
+            BG.running = false;
+            if (BG.raf) cancelAnimationFrame(BG.raf);
+            BG.raf = null;
+        }
+
+        /* =====================================================================
+           V2.1 · SKALA TEKS (A- / A+)
+           ===================================================================== */
+        var ZOOM_KEY = 'qm_zoom_v2';
+        function qmApplyZoom(z, silent) {
+            state.zoom = Math.min(1.6, Math.max(1.0, Math.round(z * 100) / 100));
+            var m = el('quranMapModal');
+            if (m) m.style.setProperty('--qms', state.zoom);
+            var v = el('qmZoomVal');
+            if (v) v.textContent = Math.round(state.zoom * 100) + '%';
+            saveLS(ZOOM_KEY, state.zoom);
+            if (state.tab === 'theme' && state.cluster) {
+                if (state.clusterKind === 'focus') qmRenderFocus(state.cluster);
+                else qmRenderGraph(state.cluster);
+            }
+            if (!silent) qmToast('Ukuran teks ' + Math.round(state.zoom * 100) + '%');
+        }
+        function qmZoom(d) { qmApplyZoom((state.zoom || 1.16) + d * 0.08); }
+        window.qmZoom = qmZoom;
+        function qmZoomReset() { qmApplyZoom(1.16); }
+        window.qmZoomReset = qmZoomReset;
+
+        /* =====================================================================
+           V2.1 · TERJEMAH HALAMAN (Google Translate · 16 bahasa)
+           ===================================================================== */
+        var TRANS_LANGS = [
+            ['id', 'Bahasa Indonesia'], ['en', 'English'], ['ar', 'العربية'], ['ms', 'Bahasa Melayu'],
+            ['tr', 'Türkçe'], ['ur', 'اردو'], ['fa', 'فارسی'], ['fr', 'Français'],
+            ['es', 'Español'], ['de', 'Deutsch'], ['ru', 'Русский'], ['zh-CN', '中文'],
+            ['ja', '日本語'], ['ko', '한국어'], ['hi', 'हिन्दी'], ['nl', 'Nederlands']
+        ];
+
+        function qmRenderTransLangs() {
+            var box = el('qmTransLangs');
+            if (!box) return;
+            var h = '';
+            for (var i = 0; i < TRANS_LANGS.length; i++) {
+                var L = TRANS_LANGS[i];
+                h += '<button class="qm-lang' + (state.transLang === L[0] ? ' active' : '') + '" onclick="qmApplyTranslate(\'' + L[0] + '\',\'' + esc(L[1]) + '\')">'
+                    + '<i class="fa-solid fa-globe" style="opacity:.55;font-size:9px"></i>' + esc(L[1]) + '</button>';
+            }
+            box.innerHTML = h;
+        }
+
+        function qmToggleTrans(force) {
+            var p = el('qmTransPanel');
+            var b = el('qmTransBtn');
+            if (!p) return;
+            var open = (force === undefined) ? !p.classList.contains('open') : !!force;
+            p.classList.toggle('open', open);
+            if (b) b.classList.toggle('on', open);
+            if (open) { qmRenderTransLangs(); qmEnsureGt(); }
+        }
+        window.qmToggleTrans = qmToggleTrans;
+
+        function qmEnsureGt() {
+            if (window.google && window.google.translate) return true;
+            if (document.getElementById('qmGtScript')) return false;
+            var host = document.createElement('div');
+            host.id = 'google_translate_element';
+            host.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden';
+            document.body.appendChild(host);
+            window.qmGtReady = false;
+            window.qmGtInit = function () {
+                try {
+                    new window.google.translate.TranslateElement({
+                        pageLanguage: 'id',
+                        includedLanguages: 'id,en,ar,ms,tr,ur,fa,fr,es,de,ru,zh-CN,ja,ko,hi,nl',
+                        autoDisplay: false
+                    }, 'google_translate_element');
+                    window.qmGtReady = true;
+                    if (window.qmGtPendingLang) {
+                        var l = window.qmGtPendingLang;
+                        window.qmGtPendingLang = null;
+                        qmApplyTranslate(l.code, l.name, true);
+                    }
+                } catch (e) { }
+            };
+            var sc = document.createElement('script');
+            sc.id = 'qmGtScript';
+            sc.src = 'https://translate.google.com/translate_a/element.js?cb=qmGtInit';
+            sc.onerror = function () {
+                var nt = el('qmTransNote');
+                if (nt) nt.innerHTML = '<b>Tidak dapat memuat Google Translate.</b> Fitur ini memerlukan koneksi internet dan paling andal saat file dibuka dari web (GitHub Pages), bukan dari file lokal.';
+            };
+            document.body.appendChild(sc);
+            return false;
+        }
+
+        function qmApplyTranslate(code, name, silent) {
+            state.transLang = code;
+            var panel = el('qmTransPanel');
+            if (panel) panel.classList.remove('open');
+            var b = el('qmTransBtn');
+            if (b) b.classList.toggle('on', code !== 'id');
+            qmRenderTransLangs();
+
+            try { document.cookie = 'googtrans=/id/' + code + ';path=/'; } catch (e) { }
+
+            var loaded = qmEnsureGt();
+            if (!loaded) { window.qmGtPendingLang = { code: code, name: name }; if (!silent) qmToast('Memuat mesin terjemahan…'); return; }
+
+            var combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = code;
+                var ev = document.createEvent('HTMLEvents');
+                ev.initEvent('change', true, true);
+                combo.dispatchEvent(ev);
+                if (!silent) qmToast('Menerjemahkan ke ' + name);
+            } else {
+                window.qmGtPendingLang = { code: code, name: name };
+                setTimeout(function () {
+                    var c2 = document.querySelector('.goog-te-combo');
+                    if (c2) { c2.value = code; var e2 = document.createEvent('HTMLEvents'); e2.initEvent('change', true, true); c2.dispatchEvent(e2); }
+                }, 1200);
+                if (!silent) qmToast('Menyiapkan terjemahan ' + name + '…');
+            }
+        }
+        window.qmApplyTranslate = qmApplyTranslate;
+
+        function qmResetTrans() {
+            state.transLang = 'id';
+            try {
+                document.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                document.cookie = 'googtrans=/id/id;path=/';
+                document.cookie = 'googtrans=;path=/;domain=' + location.hostname + ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            } catch (e) { }
+            var combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = 'id';
+                var ev = document.createEvent('HTMLEvents');
+                ev.initEvent('change', true, true);
+                combo.dispatchEvent(ev);
+            }
+            var p2 = el('qmTransPanel');
+            if (p2) p2.classList.remove('open');
+            var tb = el('qmTransBtn');
+            if (tb) tb.classList.remove('on');
+            qmRenderTransLangs();
+            qmToast('Kembali ke teks asli');
+            setTimeout(function () {
+                if (document.documentElement.classList.contains('translated-ltr') ||
+                    document.documentElement.classList.contains('translated-rtl')) {
+                    try { sessionStorage.setItem('qm_reopen', '1'); } catch (e) { }
+                    location.reload();
+                }
+            }, 900);
+        }
+        window.qmResetTrans = qmResetTrans;
+
         /* ------------- BOOT ------------- */
         function qmBoot() {
             state.read = loadLS(KEY_READ, {}) || {};
             state.opened = loadLS(KEY_OPEN, {}) || {};
             state.reflections = loadLS(KEY_REF, {}) || {};
             state.todayRef = DB.daily[qmDayIndex() % DB.daily.length];
+            var zSaved = loadLS(ZOOM_KEY, 1.16);
+            state.zoom = (typeof zSaved === 'number' && zSaved >= 1 && zSaved <= 1.6) ? zSaved : 1.16;
+            var mm0 = el('quranMapModal');
+            if (mm0) mm0.style.setProperty('--qms', state.zoom);
+            var zv0 = el('qmZoomVal');
+            if (zv0) zv0.textContent = Math.round(state.zoom * 100) + '%';
+            qmRenderTransLangs();
 
             var spinBtn = el('qmSpinBtn');
             if (spinBtn) spinBtn.classList.add('on');
@@ -4400,6 +4939,21 @@
                 });
                 mo.observe(grid, { childList: true });
             }
+
+            /* buka kembali peta setelah muat ulang dari reset terjemahan */
+            try {
+                if (sessionStorage.getItem('qm_reopen') === '1') {
+                    sessionStorage.removeItem('qm_reopen');
+                    var tries = 0;
+                    var waitData = setInterval(function () {
+                        tries++;
+                        if ((typeof allSurahData !== 'undefined' && allSurahData.length === 114) || tries > 40) {
+                            clearInterval(waitData);
+                            qmOpen('theme');
+                        }
+                    }, 250);
+                }
+            } catch (e) { }
 
             document.addEventListener('keydown', function (e) {
                 var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
