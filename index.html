@@ -332,6 +332,88 @@ body.tfOpen{overflow:hidden}
 @media(max-width:520px){#tafsirModal .tf-card{max-height:94dvh}.tf-top{padding:9px 10px}.tf-scroll{padding:11px}#tfLinks{grid-template-columns:1fr 1fr}.tf-src{font-size:10.5px;padding:6px 8px}}
 
 </style>
+
+<style id="v361css">
+/* ===== V3.6.1 · WALKER PINDAH KE KANAN BAWAH ===== */
+.ss-walker-stage{
+  left:auto!important;
+  right:max(10px,2vw)!important;
+  bottom:max(10px,2vh)!important;
+  width:min(300px,26vw)!important;
+  height:min(520px,62vh)!important;
+  align-items:flex-end!important;
+}
+.ss-walker-stage .ss-walker-floor{left:50%;transform:translateX(-50%)}
+@media(max-width:1100px){.ss-walker-stage{z-index:21!important}}
+/* layar sedang: kecilkan & naikkan agar tidak menutupi kartu hikmah */
+@media(max-width:1100px){
+  .ss-walker-stage{width:min(170px,22vw)!important;height:min(300px,40vh)!important;bottom:calc(max(10px,2vh) + 96px)!important;opacity:.9}
+}
+@media(max-width:760px){
+  .ss-walker-stage{width:120px!important;height:210px!important;right:6px!important;bottom:calc(max(10px,2vh) + 132px)!important;opacity:.82}
+}
+@media(max-width:520px){
+  .ss-walker-stage{width:96px!important;height:170px!important;right:4px!important;bottom:calc(max(10px,2vh) + 150px)!important;opacity:.7}
+  .ss-walker-stage .ss-walker-badge{display:none}
+}
+@media(max-height:560px){
+  .ss-walker-stage{opacity:.6}
+}
+/* layar pendek: kecilkan jam & kaligrafi agar kartu hikmah tetap utuh */
+@media(max-height:700px){
+  #islamicScreensaver h2.font-arabic{font-size:26px!important}
+  #islamicScreensaver h3.font-arabic{font-size:17px!important}
+  #islamicScreensaver #scClockDisplay{font-size:38px!important}
+  #islamicScreensaver .max-w-2xl > div{max-height:44dvh!important;overflow-y:auto}
+}
+/* kartu hikmah dipadatkan saat walker memakai kolom kanan */
+@media(max-width:760px){
+  #islamicScreensaver .max-w-2xl > div{padding:9px 10px!important;border-radius:14px!important;max-height:calc(100dvh - 178px);overflow-y:auto}
+  #islamicScreensaver #ssWisdomTabs button{padding:2px 6px!important;font-size:9.5px!important}
+  #islamicScreensaver .max-w-2xl button{font-size:9.5px!important}
+  #islamicScreensaver #ssWisdomArabic{font-size:17px!important;line-height:1.85!important}
+  #islamicScreensaver #ssWisdomText{font-size:11px!important;line-height:1.55!important}
+  #islamicScreensaver #ssWisdomLatin{font-size:10px!important}
+}
+
+/* ===== V3.6.1 · MODAL PROGRAMMER LEBIH TRANSPARAN ===== */
+#creatorModalOutside{
+  background:rgba(2,6,23,.30)!important;
+  -webkit-backdrop-filter:blur(3px) saturate(120%)!important;
+  backdrop-filter:blur(3px) saturate(120%)!important;
+}
+#creatorModalOutside > div{
+  background:linear-gradient(158deg,rgba(11,18,36,.52) 0%,rgba(8,13,28,.60) 48%,rgba(4,8,18,.68) 100%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+  backdrop-filter:blur(22px) saturate(165%)!important;
+  border-color:rgba(250,204,21,.45)!important;
+  box-shadow:0 26px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(250,204,21,.10)!important;
+}
+/* panel dalam ikut transparan */
+#creatorModalOutside .bg-slate-950{
+  background:rgba(3,8,20,.34)!important;
+  border-color:rgba(148,163,184,.22)!important;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+#creatorModalOutside a.bg-blue-950\/40,
+#creatorModalOutside a.bg-amber-950\/40,
+#creatorModalOutside a.bg-emerald-950\/40{
+  background:rgba(15,23,42,.30)!important;
+  border-color:rgba(148,163,184,.22)!important;
+}
+#creatorModalOutside a:hover{background:rgba(30,41,59,.55)!important}
+/* panggung video: tepi luar ikut tembus pandang, isi video tetap jelas */
+#programmerVideoStage{
+  background:radial-gradient(ellipse at 50% 28%,rgba(250,204,21,.16) 0%,rgba(5,6,10,.55) 58%,rgba(0,0,0,.72) 100%)!important;
+  border-color:rgba(251,191,36,.55)!important;
+  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 26px rgba(250,204,21,.12)!important;
+}
+/* teks tetap tajam di atas latar tembus pandang */
+#creatorModalOutside h3,#creatorModalOutside p,#creatorModalOutside a,#creatorModalOutside span{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#creatorModalOutside .bg-slate-950 a,#creatorModalOutside .bg-slate-950 span{text-shadow:none}
+#progVideoOverlay{background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.45),transparent)!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative pb-24 transition-colors duration-300">
 
@@ -739,6 +821,13 @@ body.tfOpen{overflow:hidden}
                     <span id="progVideoStatusBadge" class="px-2.5 py-0.5 rounded-full bg-black/80 border border-amber-400/50 text-amber-300 font-bold">● STUDIO WALK LIVE</span>
                 </div>
 
+                <!-- Tombol Reset ke Animasi Default (selalu terlihat) -->
+                <button type="button" id="btnProgVideoReset" onclick="resetProgrammerWalker()"
+                        class="absolute top-2.5 right-2.5 z-30 px-2.5 py-1 rounded-full bg-black/80 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-400/60 font-mono-tech text-[10px] font-black cursor-pointer shadow-lg transition-colors"
+                        title="Kembalikan ke animasi orang berjalan default (Mohamad Hartadi)">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>Animasi Default
+                </button>
+
                 <!-- Controls Bar (Muncul saat video aktif) -->
                 <div id="progVideoControls" class="hidden absolute bottom-2.5 right-2.5 z-20 flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px]">
                     <button type="button" id="btnProgVideoPlay" onclick="toggleProgrammerVideoPlay()" class="px-2.5 py-1 rounded-lg bg-slate-950/85 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-amber-400/50 font-bold cursor-pointer">⏸ Pause</button>
@@ -748,6 +837,7 @@ body.tfOpen{overflow:hidden}
                         <input type="file" accept="video/mp4,video/*" onchange="loadLocalProgrammerVideo(event)" class="hidden">
                     </label>
                     <button type="button" onclick="toggleProgVideoUrlBar()" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-indigo-500 hover:text-white text-indigo-300 border border-indigo-400/50 font-bold cursor-pointer" title="Atur URL Video">🔗</button>
+                    <button type="button" onclick="resetProgrammerWalker()" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-rose-600 hover:text-white text-rose-300 border border-rose-400/50 font-bold cursor-pointer" title="Kembalikan ke animasi default">↺ Default</button>
                 </div>
             </div>
 
@@ -840,6 +930,7 @@ body.tfOpen{overflow:hidden}
                 <div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/40 space-y-1.5">
                     <h4 class="font-mono-tech font-bold text-cyan-400">FITUR UNGGULAN V3.6 PRO</h4>
                     <ul class="list-disc list-inside space-y-1">
+                        <li><b>Reset Animasi Programmer:</b> tombol <b>↺ Animasi Default</b> di sudut kanan atas video mengembalikan animasi orang berjalan ke video bawaan Mohamad Hartadi (menghapus video/URL yang pernah dipilih).</li>
                         <li><b>Penjelasan Ayat (V3.6):</b> tombol <b>Tafsir</b> di setiap ayat menampilkan Tafsir Kemenag, Jalalayn, Quraish Shihab, Ibnu Katsir, catatan kurasi, dan tautan rujukan internet. Gunakan panah ← → untuk pindah ayat.</li>
                         <li><b>Bumi 3D Nyata Fullscreen:</b> Loading Screen, Background Dasbor, dan Screensaver 3D lengkap kontrol Zoom &amp; Orbit.</li>
                         <li><b>Kalender Ganda Real-Time:</b> Hari &amp; Tanggal Masehi + Tanggal Hijriyah + Jam WIB.</li>
@@ -1409,6 +1500,42 @@ body.tfOpen{overflow:hidden}
         applyProgrammerVideoSource(EMBED_VIDEO_PROG, '● MOHAMAD HARTADI (HD)');
         showToast('Video dikembalikan ke default Mohamad Hartadi.');
     }
+
+    /* V3.6.1 — tombol RESET: kembali ke animasi orang berjalan default (video tertanam) */
+    async function resetProgrammerWalker() {
+        try {
+            await clearSavedProgrammerVideo();
+        } catch (e) {}
+        progVideoState.activeSrc = EMBED_VIDEO_PROG;
+        progVideoState.loaded = true;
+        const vid = document.getElementById('programmerLocalVideo');
+        if (vid) {
+            vid.src = EMBED_VIDEO_PROG;
+            vid.classList.remove('hidden');
+            vid.muted = true;
+            vid.currentTime = 0;
+            const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
+        }
+        document.getElementById('progWalkerCanvas')?.classList.add('hidden');
+        document.getElementById('progVideoOverlay')?.classList.add('hidden');
+        document.getElementById('progVideoControls')?.classList.remove('hidden');
+        document.getElementById('progVideoUrlBar')?.classList.add('hidden');
+        const ssVid = document.getElementById('ssWalkerVideo');
+        if (ssVid) {
+            ssVid.src = EMBED_VIDEO_SS;
+            ssVid.classList.remove('hidden');
+            ssVid.muted = true;
+            if (!document.getElementById('islamicScreensaver')?.classList.contains('hidden')) {
+                ssVid.currentTime = 0;
+                const p2 = ssVid.play(); if (p2 && p2.catch) p2.catch(() => {});
+            }
+        }
+        document.getElementById('ssWalkerCanvas')?.classList.add('hidden');
+        const badge = document.getElementById('progVideoStatusBadge');
+        if (badge) badge.textContent = '● ANIMASI DEFAULT';
+        showToast('Animasi orang berjalan dikembalikan ke default Mohamad Hartadi.');
+    }
+    window.resetProgrammerWalker = resetProgrammerWalker;
 
     /* =========================================================================
        2B. STUDIO SPOTLIGHT WALKING ANIMATION ENGINE (SCREENSAVER & PROGRAMMER)
@@ -2029,6 +2156,7 @@ body.tfOpen{overflow:hidden}
     }
     function stepWisdom(dir) { wisdomIdx = (wisdomIdx + dir + wisdomFiltered.length) % wisdomFiltered.length; renderWisdomCard(); }
     function renderWisdomCard() {
+        setTimeout(ssWalkerFit, 0);
         const w = wisdomFiltered[wisdomIdx] || WISDOM_ITEMS[0];
         document.getElementById('ssWisdomTitle').textContent = w.title;
         document.getElementById('ssWisdomArabic').textContent = w.ar;
@@ -2110,8 +2238,58 @@ body.tfOpen{overflow:hidden}
             if (!ssWalkerAnim) ssWalkerAnim = createStudioWalker('ssWalkerCanvas', true);
             if (ssWalkerAnim) ssWalkerAnim.start();
         }
+        ssWalkerWatch();
+        setTimeout(ssWalkerFit, 60);
         setTimeout(() => { el.classList.remove('opacity-0'); el.classList.add('opacity-100'); }, 30);
     }
+    /* V3.6.1 — walker kanan bawah: beri kolom sendiri agar tidak menutupi jam & kartu hikmah */
+    let _ssWalkerObs = null;
+    function ssWalkerFit() {
+        const ss = document.getElementById('islamicScreensaver');
+        const stage = document.getElementById('ssWalkerStage');
+        if (!ss || !stage) return;
+        const card = ss.querySelector('.max-w-2xl');
+        if (!card) return;
+        const clear = () => {
+            ['width', 'height', 'bottom', 'right', 'z-index'].forEach(k => stage.style.removeProperty(k));
+            card.style.maxWidth = ''; card.style.marginLeft = ''; card.style.marginRight = '';
+            card.style.maxHeight = ''; card.style.overflowY = '';
+        };
+        if (window.innerWidth > 1100) { clear(); return; }
+        const bar = ss.querySelector('.relative.z-20.w-full');
+        const barBottom = bar ? bar.getBoundingClientRect().bottom : 60;
+        let wW = Math.round(Math.max(94, Math.min(window.innerWidth * 0.22, 210)));
+        let wH = Math.round(wW / 0.577);
+        const maxH = window.innerHeight - barBottom - 26;
+        if (wH > maxH) { wH = Math.max(110, Math.round(maxH)); wW = Math.round(wH * 0.577); }
+        stage.style.setProperty('width', wW + 'px', 'important');
+        stage.style.setProperty('height', wH + 'px', 'important');
+        stage.style.setProperty('bottom', '10px', 'important');
+        stage.style.setProperty('right', '6px', 'important');
+        stage.style.setProperty('z-index', '21', 'important');
+        /* kartu hikmah dipersempit ke kiri agar walker punya kolom kosong di kanan */
+        card.style.maxWidth = 'calc(100% - ' + (wW + 26) + 'px)';
+        card.style.marginLeft = '0';
+        card.style.marginRight = 'auto';
+        card.style.maxHeight = Math.max(160, Math.round(window.innerHeight - barBottom - 24)) + 'px';
+        card.style.overflowY = 'auto';
+    }
+    function ssWalkerWatch() {
+        const ss = document.getElementById('islamicScreensaver');
+        const card = ss && ss.querySelector('.max-w-2xl');
+        if (!card) return;
+        if (_ssWalkerObs) { _ssWalkerObs.disconnect(); _ssWalkerObs = null; }
+        if (window.ResizeObserver) {
+            _ssWalkerObs = new ResizeObserver(() => ssWalkerFit());
+            _ssWalkerObs.observe(card);
+        }
+        ssWalkerFit();
+    }
+    window.addEventListener('resize', () => {
+        const ss = document.getElementById('islamicScreensaver');
+        if (ss && !ss.classList.contains('hidden')) ssWalkerFit();
+    });
+
     function deactivateScreensaver() {
         const el = document.getElementById('islamicScreensaver');
         el.classList.remove('opacity-100'); el.classList.add('opacity-0');
